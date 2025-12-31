@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year Wishes</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #0f172a, #020617);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        position: relative;
+    }
+
+    .circle-img {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+        opacity: 0;
+        transition: opacity 0.6s ease-in-out;
+        border: 5px solid rgba(255, 255, 255, 0.4);
+    }
+
+    #demo {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 15px;
+        color: #fff;
+        position: relative;
+        z-index: 1;
+        transition: color 0.2s ease;
+    }
+
+    #author {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-top: 5px;
+        background: linear-gradient(45deg, #f0f, #0ff, #ff0, #f00, #0f0, #00f);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        animation: rainbowText 4s linear infinite;
+    }
+
+    @keyframes rainbowText {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    button {
+        padding: 12px 22px;
+        margin: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        color: #020617;
+        background: linear-gradient(135deg, #22d3ee, #a855f7);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .sparkle {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: radial-gradient(circle, #fff, transparent);
+        border-radius: 50%;
+        animation: sparkleAnim 1.5s linear infinite;
+    }
+
+    @keyframes sparkleAnim {
+        0% { transform: translateY(0) scale(0.5); opacity: 1; }
+        100% { transform: translateY(-200px) scale(1); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <img
+        id="flower"
+        class="circle-img"
+        src="https://images.unsplash.com/photo-1716800079867-2cb1bc253557?q=80&w=686&auto=format&fit=crop"
+        alt="Colorful Flower Vase"
+    >
+
+    <img
+        id="prayer"
+        class="circle-img"
+        src="https://plus.unsplash.com/premium_photo-1678966145215-e990d869abb0?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        alt="Prayer Image"
+    >
+
+    <p id="demo">🤲 May Allah Fulfill All Your Dreams 🤲</p>
+    <p id="author">✨ Wishes Expressed by Md. Bashir Ahamed ✨</p>
+
+    <button onclick="showFlower()">Touch</button>
+    <button onclick="showPrayer()">Prayer Wish</button>
+</div>
+
+<script>
+    const prayerImg = document.getElementById('prayer');
+    const flowerImg = document.getElementById('flower');
+    const demo = document.getElementById('demo');
+
+    window.onload = () => {
+        showPrayer();
+        createSparkles(50);
+        startColorCycle();
+    }
+
+    function showFlower() {
+        flowerImg.style.opacity = 1;
+        prayerImg.style.opacity = 0;
+        demo.innerHTML = '✨ Wishing You a Very Happy New Year ✨';
+    }
+
+    function showPrayer() {
+        prayerImg.style.opacity = 1;
+        flowerImg.style.opacity = 0;
+        demo.innerHTML = '🤲 May Allah Fulfill All Your Dreams 🤲';
+    }
+
+    function createSparkles(count) {
+        for (let i = 0; i < count; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = Math.random() * window.innerWidth + 'px';
+            sparkle.style.top = Math.random() * window.innerHeight + 'px';
+            sparkle.style.animationDuration = (Math.random() * 2 + 1) + 's';
+            document.body.appendChild(sparkle);
+        }
+    }
+
+    const colors = [
+        "#FF0000","#FF1100","#FF2200","#FF3300","#FF4400","#FF5500","#FF6600","#FF7700","#FF8800","#FF9900",
+        "#FFAA00","#FFBB00","#FFCC00","#FFDD00","#FFEE00","#FFFF00","#EEFF00","#DDFF00","#CCFF00","#BBFF00",
+        "#AAFF00","#99FF00","#88FF00","#77FF00","#66FF00","#55FF00","#44FF00","#33FF00","#22FF00","#11FF00",
+        "#00FF00","#00FF11","#00FF22","#00FF33","#00FF44","#00FF55","#00FF66","#00FF77","#00FF88","#00FF99",
+        "#00FFAA","#00FFBB","#00FFCC","#00FFDD","#00FFEE","#00FFFF","#00EEFF","#00DDFF","#00CCFF","#00BBFF",
+        "#00AAFF","#0099FF","#0088FF","#0077FF","#0066FF","#0055FF","#0044FF","#0033FF","#0022FF","#0011FF",
+        "#0000FF","#1100FF","#2200FF","#3300FF","#4400FF","#5500FF","#6600FF","#7700FF","#8800FF","#9900FF"
+    ];
+    let colorIndex = 0;
+
+    function startColorCycle() {
+        setInterval(() => {
+            demo.style.color = colors[colorIndex];
+            colorIndex = (colorIndex + 1) % colors.length;
+        }, 100);
+    }
+</script>
+
+</body>
+</html>
